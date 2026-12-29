@@ -16,6 +16,7 @@ $reviews_options = [
 	'fields'=>[
 		'widgetvalue'=>['type'=>'hidden','default'=>'','dynamic_name'=>'_option_widgetvalue','include'=>true,'dependencies'=>['widget'=>['disable'=>['reviews','review']]]],
 		'reviews_summary_mode'=>['type'=>'select','default'=>'none','dynamic_name'=>'_reviews_widget_summary_mode','options'=>'summary_modes'],
+		'reviews_min_count'=>['type'=>'number','default'=>1,'dynamic_name'=>'_reviews_widget_min_count','attributes'=>['min'=>1]],
 		'reviews_show_items'=>['type'=>'checkbox','default'=>1,'dynamic_name'=>'_reviews_widget_show_items'],
 		'reviews_language'=>['type'=>'multipicker','default'=>['all'],'dynamic_name'=>'_reviews_widget_language','attributes'=>['data-list'=>'installed-languages','data-all'=>'true','data-exact'=>'true']],
 		'reviews_provider'=>['type'=>'multipicker','default'=>['all'],'dynamic_name'=>'_reviews_widget_provider','attributes'=>['data-list'=>'reviews-providers','data-all'=>'true','data-exact'=>'true']],

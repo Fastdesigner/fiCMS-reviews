@@ -83,6 +83,7 @@
   "_reviews_filter_sort_featured": "In evidenza prima",
   "_reviews_filter_sort_rating": "Valutazione più alta",
   "_reviews_widget_limit": "Quantità",
+  "_reviews_widget_min_count": "Mostra da numero di valutazioni",
   "_reviews_widget_min_rating": "Valutazione minima",
   "_reviews_widget_summary_mode": "Mostra riepilogo",
   "_reviews_widget_summary_none": "No",

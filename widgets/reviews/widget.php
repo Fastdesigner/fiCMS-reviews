@@ -136,8 +136,10 @@ $reviews['filter'] = [
 	'sort'=>trim((string) ($reviews['block']['option_reviews_sort'] ?? 'featured')),
 	'direction'=>trim((string) ($reviews['block']['option_reviews_sort_dir'] ?? 'DESC'))
 ];
-$reviews['rows'] = $reviews['show_items'] == 1 ? $reviews['instance']->widget($reviews['filter'],$_SESSION['language']) : [];
-$reviews['summary_rows'] = $reviews['summary_mode'] != 'none' ? $reviews['instance']->summaryRows($reviews['filter'],$_SESSION['language']) : [];
+$reviews['min_count'] = max(1,intval($reviews['block']['option_reviews_min_count'] ?? 1));
+$reviews['visible'] = $reviews['min_count'] == 1 || count($reviews['instance']->summaryRows($reviews['filter'],$_SESSION['language'])) >= $reviews['min_count'];
+$reviews['rows'] = $reviews['visible'] && $reviews['show_items'] == 1 ? $reviews['instance']->widget($reviews['filter'],$_SESSION['language']) : [];
+$reviews['summary_rows'] = $reviews['visible'] && $reviews['summary_mode'] != 'none' ? $reviews['instance']->summaryRows($reviews['filter'],$_SESSION['language']) : [];
 $reviews['providers'] = $reviews['instance']->providers();
 
 foreach ($reviews['rows'] as $reviews['row']) {
