@@ -83,6 +83,7 @@
   "_reviews_filter_sort_featured": "Hervorgehoben zuerst",
   "_reviews_filter_sort_rating": "Höchste Bewertung",
   "_reviews_widget_limit": "Anzahl",
+  "_reviews_widget_min_count": "Anzeigen ab Anzahl Bewertungen",
   "_reviews_widget_min_rating": "Mindestbewertung",
   "_reviews_widget_summary_mode": "Zusammenfassung anzeigen",
   "_reviews_widget_summary_none": "Nein",

@@ -83,6 +83,7 @@
   "_reviews_filter_sort_featured": "Featured first",
   "_reviews_filter_sort_rating": "Highest rating",
   "_reviews_widget_limit": "Amount",
+  "_reviews_widget_min_count": "Show from number of reviews",
   "_reviews_widget_min_rating": "Minimum rating",
   "_reviews_widget_summary_mode": "Show summary",
   "_reviews_widget_summary_none": "No",

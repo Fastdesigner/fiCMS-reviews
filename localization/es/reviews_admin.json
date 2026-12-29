@@ -83,6 +83,7 @@
   "_reviews_filter_sort_featured": "Destacadas primero",
   "_reviews_filter_sort_rating": "Valoración más alta",
   "_reviews_widget_limit": "Cantidad",
+  "_reviews_widget_min_count": "Mostrar a partir de n.º de valoraciones",
   "_reviews_widget_min_rating": "Valoración mínima",
   "_reviews_widget_summary_mode": "Mostrar resumen",
   "_reviews_widget_summary_none": "No",
