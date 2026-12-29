@@ -1,4 +1,7 @@
 {
+  "_reviews_new_subject": "Nueva reseña",
+  "_reviews_new_text": "Solo aparecerá cuando la publique en «Reseñas» en la administración.",
+  "_reviews_verified": "Compra verificada",
   "_reviews_rating_label": "%rating% de 5 estrellas",
   "_reviews_rating_average_label": "%rating% de 5 estrellas de media",
   "_reviews_provider_alt": "Reseña vía %provider%"

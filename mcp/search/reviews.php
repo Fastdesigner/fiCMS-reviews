@@ -3,7 +3,7 @@
 if (!$site['onsite']) return false;
 
 if ($context->mode === 'describe') return [
-	'purpose'=>'Finds customer reviews. Visitors reach published reviews only; admins can also filter the complete collection.',
+	'purpose'=>'Finds customer reviews; get("reviews","summary") returns the overall rating. Visitors reach published reviews only; admins can also filter the complete collection.',
 	'args'=>[
 		'terms'=>'The words to find, or ["*"] to list reviews.',
 		'data'=>'Optional admin filters: published:0|1, rating:1-5, provider:"google"|...'

@@ -1,4 +1,7 @@
 {
+  "_reviews_new_subject": "Neue Bewertung",
+  "_reviews_new_text": "Sie erscheint erst, wenn Sie sie in der Verwaltung unter „Bewertungen“ veröffentlichen.",
+  "_reviews_verified": "Verifizierter Kauf",
   "_reviews_rating_label": "%rating% von 5 Sternen",
   "_reviews_rating_average_label": "Durchschnittlich %rating% von 5 Sternen",
   "_reviews_provider_alt": "Bewertung via %provider%"

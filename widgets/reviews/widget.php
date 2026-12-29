@@ -164,6 +164,7 @@ foreach ($reviews['rows'] as $reviews['row']) {
 		'has_author'=>trim((string) ($reviews['row']['author'] ?? '')) !== '' ? 1 : 0,
 		'has_source'=>trim((string) ($reviews['row']['source'] ?? '')) !== '' ? 1 : 0,
 		'has_provider_logo'=>$reviews['provider_logo'] != '' ? 1 : 0,
+		'render_verified'=>$reviews['row']['verified'],
 		'has_external_url'=>trim((string) ($reviews['row']['external_url'] ?? '')) !== '' ? 1 : 0,
 		'render_rating'=>$reviews['options']['show_rating'],
 		'render_source'=>($reviews['options']['show_source'] == 1 && $reviews['provider_logo'] == '' && trim((string) ($reviews['row']['source'] ?? '')) !== '') ? 1 : 0,
