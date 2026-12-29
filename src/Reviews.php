@@ -7,6 +7,8 @@ foreach (glob(__DIR__.'/Providers/*Provider.php') ?: [] as $file) if (basename($
 require_once __DIR__.'/Reviews/ProviderRegistry.php';
 
 class FiCMSReviews {
+	/** Source of reviews written by proven buyers; only purchase() creates them. */
+	const PURCHASE = 'purchase';
 	const PROVIDER_REFRESH_VERSION = 'provider_language_sync_202606201000';
 	const PROVIDER_REFRESH_CUTOFF = '2026-06-20 10:00:00 Europe/Berlin';
 
@@ -138,7 +140,7 @@ class FiCMSReviews {
 	}
 
 	public function providerDefinitions() {
-		$definitions = $this->providerRegistry->definitions();
+		$definitions = $this->providerRegistry->definitions() + [self::PURCHASE=>['name'=>language__get($_SESSION['language'] ?? $this->defaultLanguage,'_reviews_verified'),'oauth'=>0,'sync'=>0]];
 		foreach ($this->providers['providers'] as $provider) $definitions[$provider['id']] = array_merge($definitions[$provider['id']] ?? ['oauth'=>0,'sync'=>0],['name'=>$provider['label']]);
 		return $definitions;
 	}
@@ -623,6 +625,40 @@ class FiCMSReviews {
 		return $result;
 	}
 
+	/**
+	 * The one review of a proven purchase, handed in by the plugin that sold it and has checked the buyer.
+	 * $reference identifies the purchase without naming it. It waits unpublished; its words and rating stay the buyer's.
+	 */
+	public static function purchase($reference, $review) {
+		$reference = trim((string) $reference);
+		if ($reference === '' || intval($review['rating'] ?? 0) < 1 || intval($review['rating']) > 5) throw new \InvalidArgumentException('review');
+		$file = (new self())->dataFile();
+		$result = \ficms\Files::locked($file.'.lock',static function() use ($reference,$review) {
+			$reviews = new self();
+			$id = $reviews->findProviderReview(self::PURCHASE,$reference);
+			if ($id !== '') return ['id'=>$id,'created'=>false];
+			$id = $reviews->createProviderId(self::PURCHASE,$reference);
+			$reviews->data['reviews'][$id] = ['id'=>$id,'created'=>intval($_SERVER['now'] ?? time()),'published'=>0,'lid'=>[]];
+			$reviews->importProviderReview(self::PURCHASE,['external_id'=>$reference,'date'=>intval($_SERVER['now'] ?? time())] + array_intersect_key($review,['author'=>1,'text'=>1,'rating'=>1]),$id);
+			$reviews->touchData();
+			if (!$reviews->write()) throw new \RuntimeException('review');
+			return ['id'=>$id,'created'=>true];
+		});
+		if ($result['created']) self::announce(new self(),$result['id']);
+		return $result;
+	}
+
+	/** The site owner decides about every new review, so it is never left unnoticed. A failed mail does not undo the review. */
+	private static function announce($reviews, $id) {
+		$language = $GLOBALS['site']['default_language'] ?? 'de';
+		$owner = trim((string) ($GLOBALS['site']['email_default'] ?? ''));
+		if ($owner === '') return;
+		$row = $reviews->display($id,$language);
+		$text = language__get_parsed($language,'_reviews_rating_label',['rating'=>$row['rating']]).($row['author'] !== '' ? ', '.$row['author'] : '');
+		try { (new \mail\Mailer('default'))->send($owner,language__get($language,'_reviews_new_subject'),'<p><b>'.parser__escape_text($text).'</b></p>'.($row['text'] === '' ? '' : '<p>'.nl2br(parser__escape_text($row['text'])).'</p>').'<p>'.language__get($language,'_reviews_new_text').'</p>'); }
+		catch (\Throwable) {}
+	}
+
 	public function findProviderReview($provider, $externalId) {
 		if (trim((string) $externalId) == '') return '';
 		foreach ($this->data['reviews'] as $id => $entry) {
@@ -726,7 +762,7 @@ class FiCMSReviews {
 
 	private function reviewProvider($provider) {
 		$provider = $this->validProvider($provider) ? trim((string) $provider) : 'local';
-		if ($provider == 'local') return 'local';
+		if ($provider == 'local' || $provider == self::PURCHASE) return 'local';
 		return isset($this->providerDefinitions()[$provider]) ? $provider : 'local';
 	}
 

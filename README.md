@@ -24,6 +24,16 @@ Fields:
 The integrations tab manages review providers as list entries following the `fiCMS-booking` model. `Neue Integration` first asks for label and provider; `Verbinden` saves the entry and starts OAuth in a popup window. The plugin settings script polls the saved integration every ten seconds while the popup is open. After successful OAuth, the integration form reloads, the admin chooses the Business Profile source, and saves. Existing entries expose connect, sync, status, and delete actions. Provider logos are resolved from `assets/img/providers/<provider>.svg|png|webp`. The selected OAuth account, resolved Business Profile source, sync state, and errors are stored in `data/integrations.json`. The plugin cron syncs active integrations daily. Imported provider reviews stay read-only for provider-owned content, but the admin can locally change language visibility, published state, and featured state in the shared review overview.
 Provider review links are stored as `external_url` only when the provider returns a real URL for the individual review. The Google Business Profile review resource currently used by the plugin does not expose a public single-review browser URL, so the Google importer does not synthesize one from the API resource id.
 
+## Reviews of proven buyers
+
+A plugin that sells something hands in the review of a buyer it has checked itself:
+
+```php
+FiCMSReviews::purchase($reference,['rating'=>5,'author'=>'Vorname','text'=>['de'=>'…']]); // ['id'=>…,'created'=>bool]
+```
+
+`$reference` is an anonymous, stable key of the purchase; a second call for it changes nothing. The owner gets a mail; the review arrives unpublished under the source `purchase` ("Verified purchase"). Like imported reviews it is read-only: the admin can publish, hide, feature or delete it, never reword or rerate it, and cannot create one by hand. The widget shows the mark, `get("reviews", …)` returns `verified`, and `get("reviews","summary")` gives count, average and stars to the chat.
+
 ## Widget
 
 Use the widget tag in a fiCMS widget block:

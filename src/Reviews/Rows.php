@@ -19,6 +19,7 @@ class FiCMSReviewsRows {
 		$entry['text_lid'] = $this->normalizer->textLanguages($entry['text']);
 		$entry['text'] = $this->normalizer->resolveText($entry['text'],$language);
 		$entry['text'] = $this->reviews->providerDisplayText($entry['provider'],$entry['text'],$language);
+		$entry['verified'] = $entry['provider'] == FiCMSReviews::PURCHASE && $entry['imported'] == 1 ? 1 : 0;
 		$entry['has_text'] = trim((string) $entry['text']) !== '' ? 1 : 0;
 		$entry['sort_id'] = $id;
 		$entry['search'] = trim($id.' '.$entry['author'].' '.$entry['source'].' '.$entry['text'].' '.$entry['provider']);

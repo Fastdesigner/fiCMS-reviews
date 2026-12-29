@@ -1,4 +1,7 @@
 {
+  "_reviews_new_subject": "New review",
+  "_reviews_new_text": "It appears only after you publish it under “Reviews” in the administration.",
+  "_reviews_verified": "Verified purchase",
   "_reviews_rating_label": "%rating% out of 5 stars",
   "_reviews_rating_average_label": "%rating% out of 5 stars on average",
   "_reviews_provider_alt": "Review via %provider%"
